@@ -12,7 +12,8 @@ repositories {
 }
 
 dependencies {
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.4.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 test {
@@ -23,8 +24,9 @@ test {
 }
 
 jacocoTestReport {
-    reports {
-        xml.required = true
-        xml.destination = project.file("builds/jacoco/jacoco.xml")
-    }
+  reports {
+    xml.required = true
+    xml.outputLocation = project.layout.buildDirectory.file("jacoco/jacoco.xml")
+  }
 }
+
