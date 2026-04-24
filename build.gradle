@@ -29,4 +29,3 @@ jacocoTestReport {
     xml.outputLocation = project.layout.buildDirectory.file("jacoco/jacoco.xml")
   }
 }
-
