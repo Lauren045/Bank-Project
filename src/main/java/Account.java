@@ -1,9 +1,9 @@
 public abstract class Account {
-    private int id;
+    private String id;
     private double apr;
     private double balance;
 
-    public Account(int id, double apr, double balance) {
+    public Account(String id, double apr, double balance) {
         this.id = id;
         this.apr = apr;
         this.balance = balance;
@@ -17,7 +17,7 @@ public abstract class Account {
         return apr;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 

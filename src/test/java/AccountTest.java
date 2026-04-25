@@ -10,9 +10,9 @@ public class AccountTest {
 
     @BeforeEach
     public void setUp() {
-        checking = new Checking(10000001, 2.1);
-        savings = new Savings(10000002, 1.5);
-        cd = new CD(10000003, 3.3, 100);
+        checking = new Checking("10000001", 2.1);
+        savings = new Savings("10000002", 1.5);
+        cd = new CD("10000003", 3.3, 100);
     }
 
     @Test
