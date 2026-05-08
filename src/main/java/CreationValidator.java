@@ -1,5 +1,11 @@
 public class CreationValidator {
 
+    private Bank bank;
+
+    public CreationValidator(Bank bank) {
+        this.bank = bank;
+    }
+
     public boolean validate(String[] command) {
 
         String accountType = command[1].toLowerCase();
@@ -14,6 +20,10 @@ public class CreationValidator {
         }
 
         if (accountType.equals("cd") && command.length != 5) {
+            return false;
+        }
+
+        if (bank.getAccount(id) != null) {
             return false;
         }
 

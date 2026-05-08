@@ -1,11 +1,11 @@
 public class CommandValidator {
 
-    private Bank bank;
     private CreationValidator creationValidator;
+    private DepositValidator depositValidator;
 
     public CommandValidator(Bank bank) {
-        this.bank = bank;
-        this.creationValidator = new CreationValidator();
+        this.creationValidator = new CreationValidator(bank);
+        this.depositValidator = new DepositValidator(bank);
     }
 
     public boolean validate(String command) {
@@ -15,16 +15,23 @@ public class CommandValidator {
             return false;
         }
 
-        if (parsed[0].equalsIgnoreCase("create")) {
+        String commandType = parsed[0].toLowerCase();
+
+        if (commandType.equals("create")) {
             if (parsed.length != 4 && parsed.length != 5) {
                 return false;
             }
 
-            if (bank.getAccount(parsed[2]) != null) {
+            return creationValidator.validate(parsed);
+        }
+
+        if (commandType.equals("deposit")) {
+
+            if (parsed.length != 3) {
                 return false;
             }
 
-            return creationValidator.validate(parsed);
+            return depositValidator.validate(parsed);
         }
 
         return false;
