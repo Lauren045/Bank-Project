@@ -1,14 +1,21 @@
 public class CommandValidator {
 
+    private CreationValidator creationValidator;
+
+    public CommandValidator(CreationValidator creationValidator) {
+        this.creationValidator = creationValidator;
+    }
+
     public boolean validate(String command) {
         String[] parsed = command.split(" ");
 
-        if (parsed[0].equals("create")) {
-            if (parsed[1].equals("checking") || parsed[1].equals("savings") || parsed[1].equals("cd")) {
-                return true;
-            }
+        if (parsed.length == 0) {
+            return false;
         }
 
+        if (parsed[0].equals("create")) {
+            return creationValidator.validate(parsed);
+        }
         return false;
     }
 }

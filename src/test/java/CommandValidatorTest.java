@@ -6,10 +6,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class CommandValidatorTest {
     CommandValidator commandValidator;
+    CreationValidator creationValidator;
 
     @BeforeEach
     public void setUp() {
-        commandValidator = new CommandValidator();
+        creationValidator = new CreationValidator();
+        commandValidator = new CommandValidator(creationValidator);
     }
 
     @Test
@@ -51,6 +53,24 @@ public class CommandValidatorTest {
     @Test
     public void invalid_command_with_no_account_type() {
         boolean actual = commandValidator.validate("create 12345678 2.5");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void create_checking_with_no_id_or_apr() {
+        boolean actual = commandValidator.validate("create checking");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void create_savings_with_no_id_or_apr() {
+        boolean actual = commandValidator.validate("create savings");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void create_cd_with_no_id_or_apr() {
+        boolean actual = commandValidator.validate("create cd");
         assertFalse(actual);
     }
 
