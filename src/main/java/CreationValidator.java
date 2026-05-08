@@ -18,7 +18,7 @@ public class CreationValidator {
             return false;
         }
 
-        if (id.length() != 8) {
+        if (!id.matches("\\d+") || id.length() != 8) {
             return false;
         }
 

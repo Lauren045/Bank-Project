@@ -33,6 +33,78 @@ public class CommandValidatorTest {
     }
 
     @Test
+    public void creating_checking_with_apr_of_0() {
+        boolean actual = commandValidator.validate("create checking 00000001 0");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_savings_with_apr_of_0() {
+        boolean actual = commandValidator.validate("create savings 00000001 0");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_cd_with_apr_of_0() {
+        boolean actual = commandValidator.validate("create cd 00000001 0 2000");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_checking_with_apr_of_0_point_1() {
+        boolean actual = commandValidator.validate("create checking 00000001 0.1");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_savings_with_apr_of_0_point_1() {
+        boolean actual = commandValidator.validate("create savings 00000001 0.1");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_cd_with_apr_of_0_point_1() {
+        boolean actual = commandValidator.validate("create cd 00000001 0.1 1500");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_checking_with_apr_of_9_point_9() {
+        boolean actual = commandValidator.validate("create checking 00000001 9.9");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_savings_with_apr_of_9_point_9() {
+        boolean actual = commandValidator.validate("create savings 00000001 9.9");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_cd_with_apr_of_9_point_9() {
+        boolean actual = commandValidator.validate("create cd 00000001 9.9 2000");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_checking_with_apr_of_10() {
+        boolean actual = commandValidator.validate("create checking 00000001 10");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_savings_with_apr_of_10() {
+        boolean actual = commandValidator.validate("create savings 00000001 10");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_cd_with_apr_of_10() {
+        boolean actual = commandValidator.validate("create cd 00000001 10 1500");
+        assertTrue(actual);
+    }
+
+    @Test
     public void completely_invalid_command() {
         boolean actual = commandValidator.validate("Hello World");
         assertFalse(actual);
@@ -133,6 +205,66 @@ public class CommandValidatorTest {
         boolean actual = commandValidator.validate("create cd 12345678");
         assertFalse(actual);
     }
+
+    @Test
+    public void creating_account_with_id_not_made_of_digits() {
+        boolean actual = commandValidator.validate("create checking inval_id 2.5");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_account_with_id_less_than_8_digits() {
+        boolean actual = commandValidator.validate("create savings 123 1.5");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_account_with_id_more_than_8_digits() {
+        boolean actual = commandValidator.validate("create savings 123456789 1.5");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_checking_with_negative_apr() {
+        boolean actual = commandValidator.validate("create checking 12345678 -0.1");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_savings_with_negative_apr() {
+        boolean actual = commandValidator.validate("create savings 12345678 -0.1");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_cd_with_negative_apr() {
+        boolean actual = commandValidator.validate("create cd 12345678 -0.1 2000");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_checking_with_apr_more_than_10() {
+        boolean actual = commandValidator.validate("create checking 12345678 10.1");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_savings_with_apr_more_than_10() {
+        boolean actual = commandValidator.validate("create savings 12345678 10.1");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_cd_with_apr_more_than_10() {
+        boolean actual = commandValidator.validate("create cd 12345678 10.1 1500");
+        assertFalse(actual);
+    }
+
+    /*@Test
+    public void creating_account_with_id_that_already_exists() {
+        boolean actual = commandValidator.validate("create savings 123456789 1.5");
+        assertFalse(actual);
+    }*/
 
     // do maximum and minimum boundaries for all accounts
     // case insensetive is valid; Hello and hello are same
