@@ -2,14 +2,30 @@ public class CreationValidator {
 
     public boolean validate(String[] command) {
 
-        if (command.length < 3) {
+        if (command.length != 4 && command.length != 5) {
             return false;
         }
 
-        if (command[1].equals("checking") || command[1].equals("savings") || command[1].equals("cd")) {
-            return true;
+        String accountType = command[1];
+        String id = command[2];
+        double apr = Double.parseDouble(command[3]);
+
+        if ((accountType.equals("checking") || accountType.equals("savings")) && command.length != 4) {
+            return false;
         }
 
-        return false;
+        if (accountType.equals("cd") && command.length != 5) {
+            return false;
+        }
+
+        if (id.length() != 8) {
+            return false;
+        }
+
+        if (apr < 0 || apr > 10) {
+            return false;
+        }
+
+        return true;
     }
 }

@@ -74,6 +74,66 @@ public class CommandValidatorTest {
         assertFalse(actual);
     }
 
+    @Test
+    public void create_checking_with_no_id() {
+        boolean actual = commandValidator.validate("create checking 1.0");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void create_savings_with_no_id() {
+        boolean actual = commandValidator.validate("create savings 1.5");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void create_cd_with_no_id() {
+        boolean actual = commandValidator.validate("create cd 2000 2.5");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void create_checking_with_no_apr() {
+        boolean actual = commandValidator.validate("create checking 00000001");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void create_savings_with_no_apr() {
+        boolean actual = commandValidator.validate("create savings 00000001");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void create_cd_with_no_apr() {
+        boolean actual = commandValidator.validate("create cd 00000010 1500");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void create_cd_with_no_balance() {
+        boolean actual = commandValidator.validate("create cd 12345678 2.5");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void create_cd_with_no_id_and_balance() {
+        boolean actual = commandValidator.validate("create cd 2.0");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void create_cd_with_no_id_and_apr() {
+        boolean actual = commandValidator.validate("create cd 1500");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void create_cd_with_no_apr_and_balance() {
+        boolean actual = commandValidator.validate("create cd 12345678");
+        assertFalse(actual);
+    }
+
     // do maximum and minimum boundaries for all accounts
     // case insensetive is valid; Hello and hello are same
     // create cd with a decimal balance

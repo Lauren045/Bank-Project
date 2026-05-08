@@ -16,6 +16,7 @@ public class CommandValidator {
         if (parsed[0].equals("create")) {
             return creationValidator.validate(parsed);
         }
+
         return false;
     }
 }
