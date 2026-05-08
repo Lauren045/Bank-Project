@@ -5,13 +5,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class CommandValidatorTest {
+    Bank bank;
     CommandValidator commandValidator;
-    CreationValidator creationValidator;
 
     @BeforeEach
     public void setUp() {
-        creationValidator = new CreationValidator();
-        commandValidator = new CommandValidator(creationValidator);
+        bank = new Bank();
+        commandValidator = new CommandValidator(bank);
     }
 
     @Test
@@ -33,6 +33,12 @@ public class CommandValidatorTest {
     }
 
     @Test
+    public void valid_command_that_is_in_uppercase() {
+        boolean actual = commandValidator.validate("CREATE CHECKING 12345678 5.5");
+        assertTrue(actual);
+    }
+
+    @Test
     public void creating_checking_with_apr_of_0() {
         boolean actual = commandValidator.validate("create checking 00000001 0");
         assertTrue(actual);
@@ -47,6 +53,12 @@ public class CommandValidatorTest {
     @Test
     public void creating_cd_with_apr_of_0() {
         boolean actual = commandValidator.validate("create cd 00000001 0 2000");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_account_with_apr_as_integer() {
+        boolean actual = commandValidator.validate("create checking 00000001 5");
         assertTrue(actual);
     }
 
@@ -101,6 +113,36 @@ public class CommandValidatorTest {
     @Test
     public void creating_cd_with_apr_of_10() {
         boolean actual = commandValidator.validate("create cd 00000001 10 1500");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_cd_with_balance_of_1000() {
+        boolean actual = commandValidator.validate("create cd 00000001 10 1000");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_cd_with_balance_of_1001() {
+        boolean actual = commandValidator.validate("create cd 00000001 10 1001");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_cd_with_balance_of_9999() {
+        boolean actual = commandValidator.validate("create cd 00000001 10 9999");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_cd_with_balance_of_10000() {
+        boolean actual = commandValidator.validate("create cd 00000001 10 10000");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void creating_cd_with_decimal_balance() {
+        boolean actual = commandValidator.validate("create cd 00000001 10 1500.55");
         assertTrue(actual);
     }
 
@@ -260,15 +302,71 @@ public class CommandValidatorTest {
         assertFalse(actual);
     }
 
-    /*@Test
-    public void creating_account_with_id_that_already_exists() {
-        boolean actual = commandValidator.validate("create savings 123456789 1.5");
+    @Test
+    public void creating_account_with_apr_not_as_number() {
+        boolean actual = commandValidator.validate("create savings 00000001 invalid");
         assertFalse(actual);
-    }*/
+    }
 
-    // do maximum and minimum boundaries for all accounts
-    // case insensetive is valid; Hello and hello are same
-    // create cd with a decimal balance
-    // apr is not a number
-    // cd has a negative balance
+    @Test
+    public void creating_cd_with_balance_of_999() {
+        boolean actual = commandValidator.validate("create cd 12345678 5.0 999");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_cd_with_balance_of_10001() {
+        boolean actual = commandValidator.validate("create cd 12345678 5.0 10001");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_cd_with_negative_balance() {
+        boolean actual = commandValidator.validate("create cd 12345678 5.0 -1");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_cd_with_balance_not_as_number() {
+        boolean actual = commandValidator.validate("create cd 12345678 5.0 invalid");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_account_with_type_that_does_not_exist() {
+        boolean actual = commandValidator.validate("create ira 12345678 5.0");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void misspelling_the_create_command() {
+        boolean actual = commandValidator.validate("crate checking 12345678 5.0");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_checking_with_extra_argument() {
+        boolean actual = commandValidator.validate("create checking 12345678 5.0 1500");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_savings_with_extra_argument() {
+        boolean actual = commandValidator.validate("create savings 12345678 5.0 1500");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_cd_with_extra_argument() {
+        boolean actual = commandValidator.validate("create cd 12345678 5.0 1500 my_account");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void creating_account_with_id_that_already_exists() {
+        Checking checking = new Checking("12345678", 2.5);
+        bank.addAccount(checking);
+        boolean actual = commandValidator.validate("create savings 12345678 1.5");
+        assertFalse(actual);
+    }
 }
