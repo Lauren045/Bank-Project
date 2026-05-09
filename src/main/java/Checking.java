@@ -5,4 +5,9 @@ public class Checking extends Account {
     public Checking(String id, double apr) {
         super(id, apr, CHECKING_DEFAULT_BALANCE);
     }
+
+    @Override
+    public boolean canDeposit(double depositedMoney) {
+        return (depositedMoney >= 0 && depositedMoney <= 1000);
+    }
 }

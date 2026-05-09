@@ -8,34 +8,19 @@ public class DepositValidator {
 
     public boolean validate(String[] command) {
         String id = command[1];
+        Account account = bank.getAccount(id);
+
+        if (account == null) {
+            return false;
+        }
 
         try {
             double amount = Double.parseDouble(command[2]);
 
-            Account account = bank.getAccount(id);
-
-            if (amount < 0) {
-                return false;
-            }
-
-            if (account instanceof Savings) {
-                if (amount > 2500) {
-                    return false;
-                }
-            }
-            else if (account instanceof Checking) {
-                if (amount > 1000) {
-                    return false;
-                }
-            }
-            else {
-                return false;
-            }
+            return account.canDeposit(amount);
 
         } catch (NumberFormatException e) {
             return false;
         }
-
-        return true;
     }
 }
