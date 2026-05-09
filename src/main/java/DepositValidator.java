@@ -28,6 +28,9 @@ public class DepositValidator {
                     return false;
                 }
             }
+            else {
+                return false;
+            }
 
         } catch (NumberFormatException e) {
             return false;
