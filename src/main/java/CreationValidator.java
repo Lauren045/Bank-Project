@@ -1,9 +1,7 @@
-public class CreationValidator {
-
-    private Bank bank;
+public class CreationValidator extends CommandValidator {
 
     public CreationValidator(Bank bank) {
-        this.bank = bank;
+        super(bank);
     }
 
     public boolean validate(String[] command) {
