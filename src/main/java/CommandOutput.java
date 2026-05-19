@@ -1,11 +1,11 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class CommandStorage {
+public class CommandOutput {
 
     private List<String> commands;
 
-    public CommandStorage() {
+    public CommandOutput() {
         commands = new ArrayList<>();
     }
 

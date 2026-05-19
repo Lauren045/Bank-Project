@@ -8,17 +8,18 @@ public class DepositValidatorTest {
     Bank bank;
     Account checking;
     Account savings;
-    CommandStorage commandStorage;
+    CommandOutput commandOutput;
     CommandValidator commandValidator;
 
     @BeforeEach
     public void setUp() {
         bank = new Bank();
+        commandOutput = new CommandOutput();
         checking = new Checking("12345678", 2.5);
         savings = new Savings("00000001", 5.0);
         bank.addAccount(checking);
         bank.addAccount(savings);
-        commandValidator = new CommandValidator(bank, commandStorage);
+        commandValidator = new CommandValidator(bank, commandOutput);
     }
 
     @Test

@@ -6,14 +6,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class CreationValidatorTest {
     Bank bank;
+    CommandOutput commandOutput;
     CommandValidator commandValidator;
-    CommandStorage commandStorage;
 
     @BeforeEach
     public void setUp() {
         bank = new Bank();
-        commandStorage = new CommandStorage();
-        commandValidator = new CommandValidator(bank, commandStorage);
+        commandOutput = new CommandOutput();
+        commandValidator = new CommandValidator(bank, commandOutput);
     }
 
     @Test

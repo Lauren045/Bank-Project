@@ -1,11 +1,11 @@
 public class CommandValidator {
 
     Bank bank;
-    CommandStorage commandStorage;
+    CommandOutput commandOutput;
 
-    public CommandValidator(Bank bank, CommandStorage commandStorage) {
+    public CommandValidator(Bank bank, CommandOutput commandOutput) {
         this.bank = bank;
-        this.commandStorage = commandStorage;
+        this.commandOutput = commandOutput;
     }
 
     public boolean validate(String command) {
@@ -22,12 +22,12 @@ public class CommandValidator {
                 return false;
             }
 
-            CreationValidator creationValidator = new CreationValidator(bank, commandStorage);
+            CreationValidator creationValidator = new CreationValidator(bank, commandOutput);
 
             boolean isValid = creationValidator.validate(parsed);
 
             if (!isValid) {
-                commandStorage.store(command);
+                commandOutput.store(command);
             }
 
             return isValid;
@@ -39,12 +39,12 @@ public class CommandValidator {
                 return false;
             }
 
-            DepositValidator depositValidator = new DepositValidator(bank, commandStorage);
+            DepositValidator depositValidator = new DepositValidator(bank, commandOutput);
 
             boolean isValid = depositValidator.validate(parsed);
 
             if (!isValid) {
-                commandStorage.store(command);
+                commandOutput.store(command);
             }
 
             return isValid;

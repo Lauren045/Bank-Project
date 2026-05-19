@@ -1,7 +1,7 @@
 public class CreationValidator extends CommandValidator {
 
-    public CreationValidator(Bank bank, CommandStorage commandStorage) {
-        super(bank, commandStorage);
+    public CreationValidator(Bank bank, CommandOutput commandOutput) {
+        super(bank, commandOutput);
     }
 
     public boolean validate(String[] command) {
