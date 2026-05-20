@@ -10,6 +10,7 @@ public class CommandValidatorTest {
     @Test
     public void invalid_empty_command() {
         bank = new Bank();
+        commandOutput = new CommandOutput();
         commandValidator = new CommandValidator(bank, commandOutput);
         boolean actual = commandValidator.validate("");
         assertFalse(actual);

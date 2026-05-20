@@ -12,6 +12,7 @@ public class CommandValidator {
         String[] parsed = command.split(" ");
 
         if (parsed.length == 0) {
+            commandOutput.store(command);
             return false;
         }
 
@@ -19,6 +20,7 @@ public class CommandValidator {
 
         if (commandType.equals("create")) {
             if (parsed.length != 4 && parsed.length != 5) {
+                commandOutput.store(command);
                 return false;
             }
 
@@ -36,6 +38,7 @@ public class CommandValidator {
         if (commandType.equals("deposit")) {
 
             if (parsed.length != 3) {
+                commandOutput.store(command);
                 return false;
             }
 
@@ -50,6 +53,7 @@ public class CommandValidator {
             return isValid;
         }
 
+        commandOutput.store(command);
         return false;
     }
 }

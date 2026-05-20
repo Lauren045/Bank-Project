@@ -21,6 +21,14 @@ public class CommandOutputTest {
     }
 
     @Test
+    public void store_empty_command() {
+        commandValidator.validate("");
+        List<String> actual = commandOutput.getCommands();
+        expected.add("");
+        assertEquals(expected, actual);
+    }
+
+    @Test
     public void store_one_invalid_creation_command() {
         commandValidator.validate("create ira 12345678 2.5");
         List<String> actual = commandOutput.getCommands();
@@ -33,6 +41,26 @@ public class CommandOutputTest {
         commandValidator.validate("deposit 123 100");
         List<String> actual = commandOutput.getCommands();
         expected.add("deposit 123 100");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void store_misspelled_command() {
+        commandValidator.validate("depsit 12345678 100");
+        List<String> actual = commandOutput.getCommands();
+        expected.add("depsit 12345678 100");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void get_all_invalid_commands() {
+        commandValidator.validate("create ira 12345678 2.5");
+        commandValidator.validate("create checking");
+        commandValidator.validate("deposit 12345678");
+        List<String> actual = commandOutput.getCommands();
+        expected.add("create ira 12345678 2.5");
+        expected.add("create checking");
+        expected.add("deposit 12345678");
         assertEquals(expected, actual);
     }
 }
