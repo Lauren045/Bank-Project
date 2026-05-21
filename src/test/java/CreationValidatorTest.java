@@ -13,7 +13,7 @@ public class CreationValidatorTest {
     public void setUp() {
         bank = new Bank();
         commandOutput = new CommandOutput();
-        commandValidator = new CommandValidator(bank, commandOutput);
+        commandValidator = new CommandValidator(bank);
     }
 
     @Test

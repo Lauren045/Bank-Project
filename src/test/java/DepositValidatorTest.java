@@ -19,7 +19,7 @@ public class DepositValidatorTest {
         savings = new Savings("00000001", 5.0);
         bank.addAccount(checking);
         bank.addAccount(savings);
-        commandValidator = new CommandValidator(bank, commandOutput);
+        commandValidator = new CommandValidator(bank);
     }
 
     @Test

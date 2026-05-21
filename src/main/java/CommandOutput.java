@@ -13,7 +13,7 @@ public class CommandOutput {
         return commands;
     }
 
-    public void store(String command) {
+    public void addInvalidCommand(String command) {
         commands.add(command);
     }
 }

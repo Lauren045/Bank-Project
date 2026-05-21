@@ -1,7 +1,7 @@
 public class DepositValidator extends CommandValidator{
 
-    public DepositValidator(Bank bank, CommandOutput commandOutput) {
-        super(bank, commandOutput);
+    public DepositValidator(Bank bank) {
+        super(bank);
     }
 
     public boolean validate(String[] command) {
