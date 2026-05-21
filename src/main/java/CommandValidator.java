@@ -11,6 +11,8 @@ public class CommandValidator {
     public boolean validate(String command) {
         String[] parsed = command.split(" ");
 
+        boolean isValid = true;
+
         if (parsed.length == 0) {
             commandOutput.store(command);
             return false;
@@ -20,40 +22,28 @@ public class CommandValidator {
 
         if (commandType.equals("create")) {
             if (parsed.length != 4 && parsed.length != 5) {
-                commandOutput.store(command);
-                return false;
+                isValid = false;
+            } else {
+                CreationValidator creationValidator = new CreationValidator(bank, commandOutput);
+
+                isValid = creationValidator.validate(parsed);
             }
-
-            CreationValidator creationValidator = new CreationValidator(bank, commandOutput);
-
-            boolean isValid = creationValidator.validate(parsed);
-
-            if (!isValid) {
-                commandOutput.store(command);
-            }
-
-            return isValid;
-        }
-
-        if (commandType.equals("deposit")) {
-
+        } else if (commandType.equals("deposit")) {
             if (parsed.length != 3) {
-                commandOutput.store(command);
-                return false;
+                isValid = false;
+            } else {
+                DepositValidator depositValidator = new DepositValidator(bank, commandOutput);
+
+                isValid = depositValidator.validate(parsed);
             }
-
-            DepositValidator depositValidator = new DepositValidator(bank, commandOutput);
-
-            boolean isValid = depositValidator.validate(parsed);
-
-            if (!isValid) {
-                commandOutput.store(command);
-            }
-
-            return isValid;
+        } else {
+            isValid = false;
         }
 
-        commandOutput.store(command);
-        return false;
+        if (!isValid) {
+            commandOutput.store(command);
+        }
+
+        return isValid;
     }
 }

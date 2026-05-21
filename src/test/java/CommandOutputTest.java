@@ -53,6 +53,14 @@ public class CommandOutputTest {
     }
 
     @Test
+    public void store_command_with_incorrect_number_of_arguments() {
+        commandValidator.validate("create checking");
+        List<String> actual = commandOutput.getCommands();
+        expected.add("create checking");
+        assertEquals(expected, actual);
+    }
+
+    @Test
     public void get_all_invalid_commands() {
         commandValidator.validate("create ira 12345678 2.5");
         commandValidator.validate("create checking");
