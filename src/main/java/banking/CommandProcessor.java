@@ -40,5 +40,11 @@ public class CommandProcessor {
             double amount = Double.parseDouble(parsed[2]);
             bank.depositMoneyById(id, amount);
         }
+
+        if (commandType.equals("withdraw")) {
+            String id = parsed[1];
+            double amount = Double.parseDouble(parsed[2]);
+            bank.withdrawMoneyById(id, amount);
+        }
     }
 }
