@@ -10,4 +10,9 @@ public class CD extends Account {
     public boolean canDeposit(double depositedMoney) {
         return false;
     }
+
+    @Override
+    public boolean canWithdraw(double withdrawnMoney) {
+        return (withdrawnMoney >= 0);
+    }
 }

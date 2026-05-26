@@ -12,4 +12,9 @@ public class Savings extends Account {
     public boolean canDeposit(double depositedMoney) {
         return (depositedMoney >= 0 && depositedMoney <= 2500);
     }
+
+    @Override
+    public boolean canWithdraw(double withdrawnMoney) {
+        return (withdrawnMoney >= 0 && withdrawnMoney <= 1000);
+    }
 }

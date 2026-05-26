@@ -11,34 +11,36 @@ public class CommandValidator {
     public boolean validate(String command) {
         String[] parsed = command.split(" ");
 
-        boolean isValid = true;
-
-        if (parsed.length == 0) {
-            return false;
-        }
-
         String commandType = parsed[0].toLowerCase();
 
         if (commandType.equals("create")) {
             if (parsed.length != 4 && parsed.length != 5) {
-                isValid = false;
+                return false;
             } else {
                 CreationValidator creationValidator = new CreationValidator(bank);
 
-                isValid = creationValidator.validate(parsed);
+                return creationValidator.validate(parsed);
             }
         } else if (commandType.equals("deposit")) {
             if (parsed.length != 3) {
-                isValid = false;
+                return false;
             } else {
                 DepositValidator depositValidator = new DepositValidator(bank);
 
-                isValid = depositValidator.validate(parsed);
+                return depositValidator.validate(parsed);
             }
-        } else {
-            isValid = false;
+        } else if (commandType.equals("withdraw")) {
+            if (parsed.length != 3) {
+                return false;
+            } else {
+                WithdrawValidator withdrawValidator = new WithdrawValidator(bank);
+
+                return withdrawValidator.validate(parsed);
+            }
         }
 
-        return isValid;
+        else {
+            return false;
+        }
     }
 }
