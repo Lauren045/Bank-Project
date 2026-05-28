@@ -37,9 +37,15 @@ public class CommandValidator {
 
                 return withdrawValidator.validate(parsed);
             }
-        }
+        } else if (commandType.equals("transfer")) {
+            if (parsed.length != 4) {
+                return false;
+            } else {
+                TransferValidator transferValidator = new TransferValidator(bank);
 
-        else {
+                return transferValidator.validate(parsed);
+            }
+        } else {
             return false;
         }
     }
