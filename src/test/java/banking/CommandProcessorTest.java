@@ -17,32 +17,32 @@ public class CommandProcessorTest {
 
     @Test
     public void create_checking_account() {
-        commandProcessor.process("create checking 12345678 1.0");
-        Account account = bank.getAccount("12345678");
+        commandProcessor.process("create checking 10000000 1.0");
+        Account account = bank.getAccount("10000000");
         String id = account.getId();
         double apr = account.getApr();
-        assertEquals("12345678", id);
+        assertEquals("10000000", id);
         assertEquals(1.0, apr);
     }
 
     @Test
     public void create_savings_account() {
-        commandProcessor.process("create savings 00000001 5.0");
-        Account account = bank.getAccount("00000001");
+        commandProcessor.process("create savings 10000001 5.5");
+        Account account = bank.getAccount("10000001");
         String id = account.getId();
         double apr = account.getApr();
-        assertEquals("00000001", id);
-        assertEquals(5.0, apr);
+        assertEquals("10000001", id);
+        assertEquals(5.5, apr);
     }
 
     @Test
     public void create_cd_account() {
-        commandProcessor.process("create cd 10000001 6.5 1500");
-        Account account = bank.getAccount("10000001");
+        commandProcessor.process("create cd 10000002 6.5 1500");
+        Account account = bank.getAccount("10000002");
         String id = account.getId();
         double apr = account.getApr();
         double balance = account.getBalance();
-        assertEquals("10000001", id);
+        assertEquals("10000002", id);
         assertEquals(6.5, apr);
         assertEquals(1500, balance);
     }
@@ -103,5 +103,15 @@ public class CommandProcessorTest {
         Account account = bank.getAccount("00000001");
         double actual = account.getBalance();
         assertEquals(400, actual);
+    }
+
+    @Test
+    public void withdraw_whole_balance() {
+        commandProcessor.process("create savings 00000001 5.0");
+        commandProcessor.process("deposit 00000001 500");
+        commandProcessor.process("withdraw 00000001 500");
+        Account account = bank.getAccount("00000001");
+        double actual = account.getBalance();
+        assertEquals(0, actual);
     }
 }
