@@ -36,6 +36,60 @@ public class TransferValidatorTest {
     }
 
     @Test
+    public void transfer_from_checking_to_savings() {
+        boolean actual = commandValidator.validate("transfer 12345678 00000001 200");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void transfer_from_savings_to_savings() {
+        boolean actual = commandValidator.validate("transfer 00000001 10000000 200");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void transfer_from_savings_to_checking() {
+        boolean actual = commandValidator.validate("transfer 00000001 12345678 200");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void transferring_1000_from_savings_to_another_savings() {
+        boolean actual = commandValidator.validate("transfer 00000001 10000000 1000");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void transferring_1000_from_savings_to_checking() {
+        boolean actual = commandValidator.validate("transfer 00000001 12345678 1000");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void transferring_400_from_checking_to_another_checking() {
+        boolean actual = commandValidator.validate("transfer 12345678 87654321 400");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void transferring_400_from_checking_to_savings() {
+        boolean actual = commandValidator.validate("transfer 12345678 10000000 400");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void transfer_command_in_uppercase() {
+        boolean actual = commandValidator.validate("TRANSFER 00000001 12345678 200");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void transferring_1001_from_savings_to_another_account() {
+        boolean actual = commandValidator.validate("transfer 00000001 10000000 1001");
+        assertFalse(actual);
+    }
+
+    @Test
     public void transferring_account_does_not_exist() {
         boolean actual = commandValidator.validate("transfer 30284038 87654321 200");
         assertFalse(actual);
@@ -44,6 +98,24 @@ public class TransferValidatorTest {
     @Test
     public void receiving_account_does_not_exist() {
         boolean actual = commandValidator.validate("transfer 12345678 79018305 200");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void amount_is_not_made_of_digits() {
+        boolean actual = commandValidator.validate("transfer 12345678 87654321 invalid");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void misspelled_transfer_command() {
+        boolean actual = commandValidator.validate("transferr 12345678 87654321 200");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void transfer_command_with_extra_argument() {
+        boolean actual = commandValidator.validate("transfer 12345678 87654321 200 invalid");
         assertFalse(actual);
     }
 }

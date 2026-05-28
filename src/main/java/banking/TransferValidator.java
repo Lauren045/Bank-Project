@@ -16,6 +16,16 @@ public class TransferValidator extends CommandValidator {
             return false;
         }
 
-        return true;
+        try {
+            double amount = Double.parseDouble(command[3]);
+
+            if (fromAccount.canWithdraw(amount) && toAccount.canDeposit(amount)) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 }
