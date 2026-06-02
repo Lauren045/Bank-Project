@@ -8,10 +8,22 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class CommandProcessorTest {
     Bank bank;
     CommandProcessor commandProcessor;
+    Account checking1;
+    Account checking2;
+    Account savings1;
+    Account savings2;
 
     @BeforeEach
     public void setUp() {
+        checking1 = new Checking("12345678", 3.5);
+        checking2 = new Checking("87654321", 4.5);
+        savings1 = new Savings("00000001", 5.5);
+        savings2 = new Savings("10000000", 6.0);
         bank = new Bank();
+        bank.addAccount(checking1);
+        bank.addAccount(checking2);
+        bank.addAccount(savings1);
+        bank.addAccount(savings2);
         commandProcessor = new CommandProcessor(bank);
     }
 
@@ -49,7 +61,6 @@ public class CommandProcessorTest {
 
     @Test
     public void deposit_100_into_newly_created_checking() {
-        commandProcessor.process("create checking 12345678 1.0");
         commandProcessor.process("deposit 12345678 100");
         Account account = bank.getAccount("12345678");
         double actual = account.getBalance();
@@ -58,7 +69,6 @@ public class CommandProcessorTest {
 
     @Test
     public void deposit_500_into_newly_created_savings() {
-        commandProcessor.process("create savings 00000001 4.5");
         commandProcessor.process("deposit 00000001 500");
         Account account = bank.getAccount("00000001");
         double actual = account.getBalance();
@@ -66,8 +76,15 @@ public class CommandProcessorTest {
     }
 
     @Test
+    public void deposit_double_into_account() {
+        commandProcessor.process("deposit 00000001 500.25");
+        Account account = bank.getAccount("00000001");
+        double actual = account.getBalance();
+        assertEquals(500.25, actual);
+    }
+
+    @Test
     public void deposit_multiple_times_into_checking() {
-        commandProcessor.process("create checking 12345678 1.0");
         commandProcessor.process("deposit 12345678 500");
         commandProcessor.process("deposit 12345678 100");
         Account account = bank.getAccount("12345678");
@@ -77,7 +94,6 @@ public class CommandProcessorTest {
 
     @Test
     public void deposit_multiple_times_into_savings() {
-        commandProcessor.process("create savings 00000001 4.5");
         commandProcessor.process("deposit 00000001 500");
         commandProcessor.process("deposit 00000001 400");
         Account account = bank.getAccount("00000001");
@@ -87,7 +103,6 @@ public class CommandProcessorTest {
 
     @Test
     public void withdraw_100_from_checking() {
-        commandProcessor.process("create checking 12345678 1.0");
         commandProcessor.process("deposit 12345678 500");
         commandProcessor.process("withdraw 12345678 100");
         Account account = bank.getAccount("12345678");
@@ -97,7 +112,6 @@ public class CommandProcessorTest {
 
     @Test
     public void withdraw_100_from_savings() {
-        commandProcessor.process("create savings 00000001 5.0");
         commandProcessor.process("deposit 00000001 500");
         commandProcessor.process("withdraw 00000001 100");
         Account account = bank.getAccount("00000001");
@@ -106,12 +120,100 @@ public class CommandProcessorTest {
     }
 
     @Test
+    public void withdraw_double_from_account() {
+        commandProcessor.process("deposit 00000001 500");
+        commandProcessor.process("withdraw 00000001 20.2");
+        Account account = bank.getAccount("00000001");
+        double actual = account.getBalance();
+        assertEquals(479.8, actual);
+    }
+
+    @Test
     public void withdraw_whole_balance() {
-        commandProcessor.process("create savings 00000001 5.0");
         commandProcessor.process("deposit 00000001 500");
         commandProcessor.process("withdraw 00000001 500");
         Account account = bank.getAccount("00000001");
         double actual = account.getBalance();
         assertEquals(0, actual);
+    }
+
+    @Test
+    public void withdraw_more_than_balance() {
+        commandProcessor.process("deposit 00000001 500");
+        commandProcessor.process("withdraw 00000001 1000");
+        Account account = bank.getAccount("00000001");
+        double actual = account.getBalance();
+        assertEquals(0, actual);
+    }
+
+    @Test
+    public void withdraw_multiple_times() {
+        commandProcessor.process("deposit 00000001 500");
+        commandProcessor.process("withdraw 00000001 100");
+        commandProcessor.process("withdraw 00000001 200");
+        Account account = bank.getAccount("00000001");
+        double actual = account.getBalance();
+        assertEquals(200, actual);
+    }
+
+    @Test
+    public void transfer_from_checking_to_savings() {
+        commandProcessor.process("deposit 12345678 500");
+        commandProcessor.process("transfer 12345678 00000001 200");
+        Account fromAccount = bank.getAccount("12345678");
+        Account toAccount = bank.getAccount("00000001");
+        double fromBalance = fromAccount.getBalance();
+        double toBalance = toAccount.getBalance();
+        assertEquals(300, fromBalance);
+        assertEquals(200, toBalance);
+    }
+
+    @Test
+    public void transfer_from_checking_to_checking() {
+        commandProcessor.process("deposit 12345678 800");
+        commandProcessor.process("transfer 12345678 87654321 300");
+        Account fromAccount = bank.getAccount("12345678");
+        Account toAccount = bank.getAccount("87654321");
+        double fromBalance = fromAccount.getBalance();
+        double toBalance = toAccount.getBalance();
+        assertEquals(500, fromBalance);
+        assertEquals(300, toBalance);
+    }
+
+    @Test
+    public void transfer_from_savings_to_savings() {
+        commandProcessor.process("deposit 00000001 1000");
+        commandProcessor.process("transfer 00000001 10000000 400");
+        Account fromAccount = bank.getAccount("00000001");
+        Account toAccount = bank.getAccount("10000000");
+        double fromBalance = fromAccount.getBalance();
+        double toBalance = toAccount.getBalance();
+        assertEquals(600, fromBalance);
+        assertEquals(400, toBalance);
+    }
+
+    @Test
+    public void transfer_from_savings_to_checking() {
+        commandProcessor.process("deposit 00000001 700");
+        commandProcessor.process("transfer 00000001 12345678 250");
+        Account fromAccount = bank.getAccount("00000001");
+        Account toAccount = bank.getAccount("12345678");
+        double fromBalance = fromAccount.getBalance();
+        double toBalance = toAccount.getBalance();
+        assertEquals(450, fromBalance);
+        assertEquals(250, toBalance);
+    }
+
+    @Test
+    public void transfer_multiple_times() {
+        commandProcessor.process("deposit 00000001 1000");
+        commandProcessor.process("transfer 00000001 12345678 30");
+        commandProcessor.process("transfer 00000001 12345678 100");
+        Account fromAccount = bank.getAccount("00000001");
+        Account toAccount = bank.getAccount("12345678");
+        double fromBalance = fromAccount.getBalance();
+        double toBalance = toAccount.getBalance();
+        assertEquals(870, fromBalance);
+        assertEquals(130, toBalance);
     }
 }

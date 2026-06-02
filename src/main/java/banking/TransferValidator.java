@@ -16,6 +16,10 @@ public class TransferValidator extends CommandValidator {
             return false;
         }
 
+        if (fromAccount instanceof CD) {
+            return false;
+        }
+
         try {
             double amount = Double.parseDouble(command[3]);
 

@@ -38,13 +38,24 @@ public class CommandProcessor {
         if (commandType.equals("deposit")) {
             String id = parsed[1];
             double amount = Double.parseDouble(parsed[2]);
+
             bank.depositMoneyById(id, amount);
         }
 
         if (commandType.equals("withdraw")) {
             String id = parsed[1];
             double amount = Double.parseDouble(parsed[2]);
+
             bank.withdrawMoneyById(id, amount);
+        }
+
+        if (commandType.equals("transfer")) {
+            String fromId = parsed[1];
+            String toId = parsed[2];
+            double amount = Double.parseDouble(parsed[3]);
+
+            bank.withdrawMoneyById(fromId, amount);
+            bank.depositMoneyById(toId, amount);
         }
     }
 }
