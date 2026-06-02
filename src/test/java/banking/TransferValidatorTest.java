@@ -54,6 +54,30 @@ public class TransferValidatorTest {
     }
 
     @Test
+    public void transferring_0_from_checking_another_account() {
+        boolean actual = commandValidator.validate("transfer 12345678 10000000 0");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void transferring_0_from_savings_to_another_account() {
+        boolean actual = commandValidator.validate("transfer 00000001 10000000 0");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void transferring_1_from_checking_another_account() {
+        boolean actual = commandValidator.validate("transfer 12345678 10000000 1");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void transferring_1_from_savings_to_another_account() {
+        boolean actual = commandValidator.validate("transfer 00000001 10000000 1");
+        assertTrue(actual);
+    }
+
+    @Test
     public void transferring_1000_from_savings_to_another_savings() {
         boolean actual = commandValidator.validate("transfer 00000001 10000000 1000");
         assertTrue(actual);
