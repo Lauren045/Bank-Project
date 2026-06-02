@@ -57,5 +57,11 @@ public class CommandProcessor {
             bank.withdrawMoneyById(fromId, amount);
             bank.depositMoneyById(toId, amount);
         }
+
+        if (commandType.equals("pass")) {
+            int months = Integer.parseInt(parsed[1]);
+
+            bank.passTime(months);
+        }
     }
 }

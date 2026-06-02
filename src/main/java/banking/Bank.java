@@ -30,4 +30,16 @@ public class Bank {
     public void withdrawMoneyById(String id, double withdrawnMoney) {
         accounts.get(id).withdraw(withdrawnMoney);
     }
+
+    public void passTime(int months) {
+        Map<String, Account> accounts = getAccounts();
+
+        for (Map.Entry<String, Account> entry : accounts.entrySet()) {
+            Account account = entry.getValue();
+
+            if (account.getBalance() == 0) {
+                accounts.remove(account);
+            }
+        }
+    }
 }

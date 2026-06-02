@@ -45,6 +45,14 @@ public class CommandValidator {
 
                 return transferValidator.validate(parsed);
             }
+        } else if (commandType.equals("pass")) {
+            if (parsed.length != 2) {
+                return false;
+            } else {
+                PassTimeValidator passTimeValidator = new PassTimeValidator(bank);
+
+                return passTimeValidator.validate(parsed);
+            }
         } else {
             return false;
         }

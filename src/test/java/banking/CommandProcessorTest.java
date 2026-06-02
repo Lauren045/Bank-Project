@@ -216,4 +216,11 @@ public class CommandProcessorTest {
         assertEquals(870, fromBalance);
         assertEquals(130, toBalance);
     }
+
+    @Test
+    public void close_account_when_balance_is_0() {
+        bank.passTime(1);
+        Account account = bank.getAccount("12345678");
+        assertEquals(null, account);
+    }
 }
