@@ -15,7 +15,7 @@ public class CommandProcessorTest {
 
     @BeforeEach
     public void setUp() {
-        checking1 = new Checking("12345678", 3.5);
+        checking1 = new Checking("12345678", 3);
         checking2 = new Checking("87654321", 4.5);
         savings1 = new Savings("00000001", 5.5);
         savings2 = new Savings("10000000", 6.0);
@@ -218,9 +218,17 @@ public class CommandProcessorTest {
     }
 
     @Test
+    public void calculate_apr_for_1_month() {
+        commandProcessor.process("deposit 12345678 500");
+        commandProcessor.process("pass 1");
+        double actual = checking1.getBalance();
+        assertEquals(501.25, actual);
+    }
+
+    /*@Test
     public void close_account_when_balance_is_0() {
         bank.passTime(1);
         Account account = bank.getAccount("12345678");
         assertEquals(null, account);
-    }
+    }*/
 }

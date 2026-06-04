@@ -32,14 +32,12 @@ public class Bank {
     }
 
     public void passTime(int months) {
-        Map<String, Account> accounts = getAccounts();
-
-        for (Map.Entry<String, Account> entry : accounts.entrySet()) {
-            Account account = entry.getValue();
-
+        accounts.forEach((id, account) -> {
             if (account.getBalance() == 0) {
                 accounts.remove(account);
             }
-        }
+
+            account.calculateApr();
+        });
     }
 }

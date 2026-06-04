@@ -39,4 +39,11 @@ public abstract class Account {
     }
 
     public abstract boolean canWithdraw(double withdrawnMoney);
+
+    public void calculateApr() {
+        double aprDecimal = apr / 100;
+        aprDecimal /= 12;
+        double interest = aprDecimal * balance;
+        balance += interest;
+    }
 }
