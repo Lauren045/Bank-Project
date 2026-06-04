@@ -17,4 +17,12 @@ public class Savings extends Account {
     public boolean canWithdraw(double withdrawnMoney) {
         return (withdrawnMoney >= 0 && withdrawnMoney <= 1000);
     }
+
+    @Override
+    public void calculateApr() {
+        double aprDecimal = apr / 100;
+        aprDecimal /= 12;
+        double interest = aprDecimal * balance;
+        balance += interest;
+    }
 }

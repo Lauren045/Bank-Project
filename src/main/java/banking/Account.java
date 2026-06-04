@@ -1,9 +1,9 @@
 package banking;
 
 public abstract class Account {
-    private String id;
-    private double apr;
-    private double balance;
+    protected String id;
+    protected double apr;
+    protected double balance;
 
     public Account(String id, double apr, double balance) {
         this.id = id;
@@ -40,10 +40,5 @@ public abstract class Account {
 
     public abstract boolean canWithdraw(double withdrawnMoney);
 
-    public void calculateApr() {
-        double aprDecimal = apr / 100;
-        aprDecimal /= 12;
-        double interest = aprDecimal * balance;
-        balance += interest;
-    }
+    public abstract void calculateApr();
 }

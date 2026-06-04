@@ -77,10 +77,10 @@ public class AccountTest {
         assertEquals(1001.25, actual);
     }
 
-    /*@Test
+    @Test
     public void calculate_apr_for_cd() {
         cd.calculateApr();
         double actual = cd.getBalance();
-        assertEquals(2014.036, actual);
-    }*/
+        assertEquals(2014.0367928937578, actual);
+    }
 }

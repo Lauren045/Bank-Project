@@ -33,15 +33,13 @@ public class Bank {
 
     public void passTime(int months) {
         for (int i = 0; i < months; i++) {
-            for (Account account : accounts.values()) {
-                if (account instanceof CD) {
-                    for (int j = 0; j < 4; j ++) {
-                        account.calculateApr();
-                    }
-                } else {
-                    account.calculateApr();
+            accounts.forEach((id, account) -> {
+                if (account.getBalance() == 0) {
+                    accounts.remove(account);
                 }
-            }
+
+                account.calculateApr();
+            });
         }
     }
 }

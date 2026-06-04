@@ -15,4 +15,14 @@ public class CD extends Account {
     public boolean canWithdraw(double withdrawnMoney) {
         return (withdrawnMoney >= 0);
     }
+
+    @Override
+    public void calculateApr() {
+        for (int i = 0; i < 4; i++) {
+            double aprDecimal = apr / 100;
+            aprDecimal /= 12;
+            double interest = aprDecimal * balance;
+            balance += interest;
+        }
+    }
 }
