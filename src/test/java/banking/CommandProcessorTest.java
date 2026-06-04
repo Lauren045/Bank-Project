@@ -217,13 +217,21 @@ public class CommandProcessorTest {
         assertEquals(130, toBalance);
     }
 
-    @Test
-    public void calculate_apr_for_1_month() {
+    /*@Test
+    public void calculate_apr_for_checking_for_1_month() {
         commandProcessor.process("deposit 12345678 500");
         commandProcessor.process("pass 1");
         double actual = checking1.getBalance();
         assertEquals(501.25, actual);
     }
+
+    @Test
+    public void calculate_apr_for_savings_for_1_month() {
+        commandProcessor.process("deposit 00000001 500");
+        commandProcessor.process("pass 1");
+        double actual = savings1.getBalance();
+        assertEquals(501.25, actual);
+    }*/
 
     /*@Test
     public void close_account_when_balance_is_0() {

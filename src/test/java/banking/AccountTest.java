@@ -12,15 +12,15 @@ public class AccountTest {
 
     @BeforeEach
     public void setUp() {
-        checking = new Checking("10000001", 2.1);
+        checking = new Checking("10000001", 3.0);
         savings = new Savings("10000002", 1.5);
-        cd = new CD("10000003", 3.3, 100);
+        cd = new CD("10000003", 2.1, 2000);
     }
 
     @Test
     public void get_supplied_apr() {
         double actual = checking.getApr();
-        assertEquals(2.1, actual);
+        assertEquals(3.0, actual);
     }
 
     @Test
@@ -42,7 +42,7 @@ public class AccountTest {
     public void withdraw_80_from_account() {
         cd.withdraw(80);
         double actual = cd.getBalance();
-        assertEquals(20, actual);
+        assertEquals(1920, actual);
     }
 
     @Test
@@ -50,7 +50,7 @@ public class AccountTest {
         cd.withdraw(30.5);
         cd.withdraw(25);
         double actual = cd.getBalance();
-        assertEquals(44.5, actual);
+        assertEquals(1944.5, actual);
     }
 
     @Test
@@ -60,4 +60,27 @@ public class AccountTest {
         double actual = checking.getBalance();
         assertEquals(0, actual);
     }
+
+    @Test
+    public void calculate_apr_for_checking() {
+        checking.deposit(500);
+        checking.calculateApr();
+        double actual = checking.getBalance();
+        assertEquals(501.25, actual);
+    }
+
+    @Test
+    public void calculate_apr_for_savings() {
+        savings.deposit(1000);
+        savings.calculateApr();
+        double actual = savings.getBalance();
+        assertEquals(1001.25, actual);
+    }
+
+    /*@Test
+    public void calculate_apr_for_cd() {
+        cd.calculateApr();
+        double actual = cd.getBalance();
+        assertEquals(2014.036, actual);
+    }*/
 }
