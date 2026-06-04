@@ -54,8 +54,16 @@ public class CommandProcessor {
             String toId = parsed[2];
             double amount = Double.parseDouble(parsed[3]);
 
+            Account fromAccount = bank.getAccount(fromId);
+            double fromBalance = fromAccount.getBalance();
+
             bank.withdrawMoneyById(fromId, amount);
-            bank.depositMoneyById(toId, amount);
+
+            if (amount >= fromBalance) {
+                bank.depositMoneyById(toId, fromBalance);
+            } else {
+                bank.depositMoneyById(toId, amount);
+            }
         }
 
         if (commandType.equals("pass")) {

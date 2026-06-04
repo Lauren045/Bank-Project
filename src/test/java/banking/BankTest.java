@@ -141,4 +141,13 @@ public class BankTest {
         double actual = account.getBalance();
         assertEquals(2042.4066174361683, actual);
     }
+
+    @Test
+    public void deduct_25_from_balance_of_100_with_calculated_apr() {
+        bank.addAccount(checking);
+        checking.deposit(50);
+        bank.passTime(1);
+        double actual = checking.getBalance();
+        assertEquals(25.0625, actual);
+    }
 }

@@ -12,18 +12,21 @@ public class CommandProcessorTest {
     Account checking2;
     Account savings1;
     Account savings2;
+    Account cd;
 
     @BeforeEach
     public void setUp() {
         checking1 = new Checking("12345678", 3);
         checking2 = new Checking("87654321", 4.5);
-        savings1 = new Savings("00000001", 5.5);
+        savings1 = new Savings("00000001", 5.0);
         savings2 = new Savings("10000000", 6.0);
+        cd = new CD("10000001", 4.5, 1000);
         bank = new Bank();
         bank.addAccount(checking1);
         bank.addAccount(checking2);
         bank.addAccount(savings1);
         bank.addAccount(savings2);
+        bank.addAccount(cd);
         commandProcessor = new CommandProcessor(bank);
     }
 
@@ -217,7 +220,19 @@ public class CommandProcessorTest {
         assertEquals(130, toBalance);
     }
 
-    /*@Test
+    @Test
+    public void transfer_more_than_balance() {
+        commandProcessor.process("deposit 00000001 500");
+        commandProcessor.process("transfer 00000001 12345678 600");
+        Account fromAccount = bank.getAccount("00000001");
+        Account toAccount = bank.getAccount("12345678");
+        double fromBalance = fromAccount.getBalance();
+        double toBalance = toAccount.getBalance();
+        assertEquals(0, fromBalance);
+        assertEquals(500, toBalance);
+    }
+
+    @Test
     public void calculate_apr_for_checking_for_1_month() {
         commandProcessor.process("deposit 12345678 500");
         commandProcessor.process("pass 1");
@@ -227,16 +242,23 @@ public class CommandProcessorTest {
 
     @Test
     public void calculate_apr_for_savings_for_1_month() {
-        commandProcessor.process("deposit 00000001 500");
+        commandProcessor.process("deposit 00000001 1000");
         commandProcessor.process("pass 1");
         double actual = savings1.getBalance();
-        assertEquals(501.25, actual);
-    }*/
+        assertEquals(1004.1666666666666, actual);
+    }
 
-    /*@Test
+    @Test
+    public void calculate_apr_for_cd_for_1_month() {
+        commandProcessor.process("pass 1");
+        double actual = cd.getBalance();
+        assertEquals(1015.084586135254, actual);
+    }
+
+    @Test
     public void close_account_when_balance_is_0() {
         bank.passTime(1);
         Account account = bank.getAccount("12345678");
         assertEquals(null, account);
-    }*/
+    }
 }

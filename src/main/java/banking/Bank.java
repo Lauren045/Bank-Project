@@ -33,9 +33,11 @@ public class Bank {
 
     public void passTime(int months) {
         for (int i = 0; i < months; i++) {
+            accounts.entrySet().removeIf(entry -> entry.getValue().getBalance() == 0);
+
             accounts.forEach((id, account) -> {
-                if (account.getBalance() == 0) {
-                    accounts.remove(account);
+                if (account.getBalance() < 100) {
+                    account.withdraw(25);
                 }
 
                 account.calculateApr();
