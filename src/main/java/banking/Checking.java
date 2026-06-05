@@ -1,3 +1,5 @@
+package banking;
+
 public class Checking extends Account {
 
     public static final double CHECKING_DEFAULT_BALANCE = 0;

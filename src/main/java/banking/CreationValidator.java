@@ -1,3 +1,5 @@
+package banking;
+
 public class CreationValidator extends CommandValidator {
 
     public CreationValidator(Bank bank) {
