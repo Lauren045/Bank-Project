@@ -1,3 +1,5 @@
+package banking;
+
 public class Savings extends Account {
 
     public static final double SAVINGS_DEFAULT_BALANCE = 0;
