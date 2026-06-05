@@ -119,6 +119,18 @@ public class CommandOutputTest {
     }
 
     @Test
+    public void close_account_as_if_it_never_existed() {
+        commandProcessor.process("create savings 12345678 0.6");
+        commandProcessor.process("deposit 12345678 300");
+        commandProcessor.process("create checking 10000001 1.6");
+        commandProcessor.process("pass 1");
+        List<String> actual = commandOutput.getCommands();
+        expected.add("Savings 12345678 300.15 0.60");
+        expected.add("deposit 12345678 300");
+        assertEquals(expected, actual);
+    }
+
+    @Test
     public void store_empty_command() {
         commandOutput.addInvalidCommand("");
         List<String> actual = commandOutput.getCommands();

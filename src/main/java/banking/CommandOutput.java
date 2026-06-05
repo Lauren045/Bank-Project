@@ -8,12 +8,10 @@ import java.util.List;
 public class CommandOutput {
 
     private Bank bank;
-    //private List<String> output;
     private List<String> invalidCommands;
 
     public CommandOutput(Bank bank) {
         this.bank = bank;
-        //output = new ArrayList<>();
         invalidCommands = new ArrayList<>();
     }
 
