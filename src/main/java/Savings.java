@@ -5,4 +5,9 @@ public class Savings extends Account {
     public Savings(String id, double apr) {
         super(id, apr, SAVINGS_DEFAULT_BALANCE);
     }
+
+    @Override
+    public boolean canDeposit(double depositedMoney) {
+        return (depositedMoney >= 0 && depositedMoney <= 2500);
+    }
 }

@@ -25,6 +25,8 @@ public abstract class Account {
         balance += depositedMoney;
     }
 
+    public abstract boolean canDeposit(double depositedMoney);
+
     public void withdraw(double withdrawnMoney) {
         if (withdrawnMoney > balance) {
             balance = 0;
