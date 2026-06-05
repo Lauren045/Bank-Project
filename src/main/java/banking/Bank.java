@@ -40,7 +40,7 @@ public class Bank {
                     account.withdraw(25);
                 }
 
-                account.calculateApr();
+                account.passTime();
             });
         }
     }

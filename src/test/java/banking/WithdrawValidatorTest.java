@@ -10,6 +10,7 @@ public class WithdrawValidatorTest {
     Bank bank;
     Account checking;
     Account savings;
+    Account cd;
     CommandValidator commandValidator;
 
     @BeforeEach
@@ -17,8 +18,10 @@ public class WithdrawValidatorTest {
         bank = new Bank();
         checking = new Checking("12345678", 2.5);
         savings = new Savings("00000001", 5.0);
+        cd = new CD("10000001", 5.5, 1000);
         bank.addAccount(checking);
         bank.addAccount(savings);
+        bank.addAccount(cd);
         commandValidator = new CommandValidator(bank);
     }
 
@@ -109,6 +112,34 @@ public class WithdrawValidatorTest {
     @Test
     public void withdraw_1000_point_one_from_savings() {
         boolean actual = commandValidator.validate("withdraw 00000001 1000.1");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void withdraw_from_savings_more_than_once_this_month() {
+        bank.withdrawMoneyById("00000001", 500);
+        boolean actual = commandValidator.validate("withdraw 00000001 500");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void withdraw_from_cd_after_12_months_have_passed() {
+        bank.passTime(12);
+        boolean actual = commandValidator.validate("withdraw 10000001 1500");
+        assertTrue(actual);
+    }
+
+    @Test
+    public void withdraw_from_cd_that_is_not_12_months_old() {
+        bank.passTime(1);
+        boolean actual = commandValidator.validate("withdraw 10000001 1500");
+        assertFalse(actual);
+    }
+
+    @Test
+    public void withdraw_not_full_balance_in_cd() {
+        bank.passTime(12);
+        boolean actual = commandValidator.validate("withdraw 10000001 200");
         assertFalse(actual);
     }
 

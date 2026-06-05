@@ -61,7 +61,7 @@ public class CommandOutputTest {
     }
 
     @Test
-    public void get_all_invalid_commands() {
+    public void store_multiple_invalid_commands() {
         commandOutput.addInvalidCommand("create ira 12345678 2.5");
         commandOutput.addInvalidCommand("create checking");
         commandOutput.addInvalidCommand("deposit 12345678");

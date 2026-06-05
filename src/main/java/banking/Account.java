@@ -5,6 +5,9 @@ public abstract class Account {
     protected double apr;
     protected double balance;
 
+    protected int withdrawalsThisMonth = 0;
+    protected int age = 0;
+
     public Account(String id, double apr, double balance) {
         this.id = id;
         this.apr = apr;
@@ -36,9 +39,18 @@ public abstract class Account {
         else {
             balance -= withdrawnMoney;
         }
+
+        withdrawalsThisMonth++;
     }
 
     public abstract boolean canWithdraw(double withdrawnMoney);
 
     public abstract void calculateApr();
+
+    public void passTime() {
+        calculateApr();
+
+        withdrawalsThisMonth = 0;
+        age++;
+    }
 }

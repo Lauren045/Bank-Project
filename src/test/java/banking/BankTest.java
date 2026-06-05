@@ -150,4 +150,21 @@ public class BankTest {
         double actual = checking.getBalance();
         assertEquals(25.0625, actual);
     }
+
+    @Test
+    public void close_account_when_balance_is_0() {
+        bank.addAccount(checking);
+        bank.passTime(1);
+        Account account = bank.getAccount("10000010");
+        assertEquals(null, account);
+    }
+
+    @Test
+    public void close_account_after_deducting_fee() {
+        bank.addAccount(checking);
+        bank.depositMoneyById("10000010", 20);
+        bank.passTime(2);
+        Account account = bank.getAccount("10000010");
+        assertEquals(null, account);
+    }
 }

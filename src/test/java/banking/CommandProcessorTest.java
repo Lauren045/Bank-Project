@@ -123,6 +123,14 @@ public class CommandProcessorTest {
     }
 
     @Test
+    public void withdraw_balance_from_cd() {
+        commandProcessor.process("withdraw 10000001 1500");
+        Account account = bank.getAccount("10000001");
+        double actual = account.getBalance();
+        assertEquals(0, actual);
+    }
+
+    @Test
     public void withdraw_double_from_account() {
         commandProcessor.process("deposit 00000001 500");
         commandProcessor.process("withdraw 00000001 20.2");
@@ -253,12 +261,5 @@ public class CommandProcessorTest {
         commandProcessor.process("pass 1");
         double actual = cd.getBalance();
         assertEquals(1015.084586135254, actual);
-    }
-
-    @Test
-    public void close_account_when_balance_is_0() {
-        bank.passTime(1);
-        Account account = bank.getAccount("12345678");
-        assertEquals(null, account);
     }
 }

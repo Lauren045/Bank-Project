@@ -13,7 +13,7 @@ public class CD extends Account {
 
     @Override
     public boolean canWithdraw(double withdrawnMoney) {
-        return (withdrawnMoney >= 0);
+        return (withdrawnMoney >= balance && age >= 12);
     }
 
     @Override
