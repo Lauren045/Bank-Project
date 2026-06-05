@@ -1,6 +1,6 @@
 package banking;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class Bank {
@@ -8,7 +8,7 @@ public class Bank {
     private Map<String, Account> accounts;
 
     public Bank() {
-        accounts = new HashMap<>();
+        accounts = new LinkedHashMap<>();
     }
 
     public Map<String, Account> getAccounts() {
@@ -31,13 +31,17 @@ public class Bank {
         accounts.get(id).withdraw(withdrawnMoney);
     }
 
+    public void addTransactionToAccountHistory(String id, String transaction) {
+        accounts.get(id).addTransaction(transaction);
+    }
+
     public void passTime(int months) {
         for (int i = 0; i < months; i++) {
             accounts.entrySet().removeIf(entry -> entry.getValue().getBalance() == 0);
 
             accounts.forEach((id, account) -> {
                 if (account.getBalance() < 100) {
-                    account.withdraw(25);
+                    account.deductFee();
                 }
 
                 account.passTime();

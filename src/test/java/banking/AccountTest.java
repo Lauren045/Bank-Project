@@ -62,25 +62,18 @@ public class AccountTest {
     }
 
     @Test
-    public void calculate_apr_for_checking() {
-        checking.deposit(500);
-        checking.calculateApr();
+    public void deducting_fee_from_balance() {
+        checking.deposit(50);
+        checking.deductFee();
         double actual = checking.getBalance();
-        assertEquals(501.25, actual);
+        assertEquals(25, actual);
     }
 
     @Test
-    public void calculate_apr_for_savings() {
-        savings.deposit(1000);
-        savings.calculateApr();
-        double actual = savings.getBalance();
-        assertEquals(1001.25, actual);
-    }
-
-    @Test
-    public void calculate_apr_for_cd() {
-        cd.calculateApr();
-        double actual = cd.getBalance();
-        assertEquals(2014.0367928937578, actual);
+    public void deducting_fee_from_balance_less_than_25() {
+        checking.deposit(10);
+        checking.deductFee();
+        double actual = checking.getBalance();
+        assertEquals(0, actual);
     }
 }

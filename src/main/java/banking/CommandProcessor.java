@@ -40,6 +40,7 @@ public class CommandProcessor {
             double amount = Double.parseDouble(parsed[2]);
 
             bank.depositMoneyById(id, amount);
+            bank.addTransactionToAccountHistory(id, command);
         }
 
         if (commandType.equals("withdraw")) {
@@ -47,6 +48,7 @@ public class CommandProcessor {
             double amount = Double.parseDouble(parsed[2]);
 
             bank.withdrawMoneyById(id, amount);
+            bank.addTransactionToAccountHistory(id, command);
         }
 
         if (commandType.equals("transfer")) {
@@ -64,6 +66,9 @@ public class CommandProcessor {
             } else {
                 bank.depositMoneyById(toId, amount);
             }
+
+            bank.addTransactionToAccountHistory(fromId, command);
+            bank.addTransactionToAccountHistory(toId, command);
         }
 
         if (commandType.equals("pass")) {

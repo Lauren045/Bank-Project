@@ -21,7 +21,7 @@ public class MasterControlTest {
     void setUp() {
         input = new ArrayList<>();
         bank = new Bank();
-        commandOutput = new CommandOutput();
+        commandOutput = new CommandOutput(bank);
         commandValidator = new CommandValidator(bank);
         commandProcessor = new CommandProcessor(bank);
         masterControl = new MasterControl(commandValidator, commandProcessor, commandOutput);
@@ -69,6 +69,7 @@ public class MasterControlTest {
 
         List<String> actual = masterControl.start(input);
 
-        assertSingleCommand("create checking 12345678 1.0", actual);
+        assertEquals(2, actual.size());
+        assertEquals("create checking 12345678 1.0", actual.get(1));
     }
 }
