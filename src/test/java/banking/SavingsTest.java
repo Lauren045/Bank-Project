@@ -12,4 +12,13 @@ public class SavingsTest {
         double actual = savings.getBalance();
         assertEquals(0, actual);
     }
+
+    @Test
+    public void calculate_apr_for_savings() {
+        Account savings = new Savings("10000001", 1.5);
+        savings.deposit(1000);
+        savings.calculateApr();
+        double actual = savings.getBalance();
+        assertEquals(1001.25, actual);
+    }
 }
