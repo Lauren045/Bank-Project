@@ -18,7 +18,7 @@ public class BankTest {
         bank = new Bank();
         checking = new Checking("10000010", 3.0);
         savings = new Savings("10000011", 1.5);
-        cd = new CD("10000001", 2.1, 2000);
+        cd = new Cd("10000001", 2.1, 2000);
     }
 
     @Test

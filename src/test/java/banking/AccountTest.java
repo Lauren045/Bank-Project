@@ -14,7 +14,7 @@ public class AccountTest {
     public void setUp() {
         checking = new Checking("10000001", 3.0);
         savings = new Savings("10000002", 1.5);
-        cd = new CD("10000003", 2.1, 2000);
+        cd = new Cd("10000003", 2.1, 2000);
     }
 
     @Test

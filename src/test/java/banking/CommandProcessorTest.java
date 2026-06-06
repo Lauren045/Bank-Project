@@ -20,7 +20,7 @@ public class CommandProcessorTest {
         checking2 = new Checking("87654321", 4.5);
         savings1 = new Savings("00000001", 5.0);
         savings2 = new Savings("10000000", 6.0);
-        cd = new CD("10000001", 4.5, 1000);
+        cd = new Cd("10000001", 4.5, 1000);
         bank = new Bank();
         bank.addAccount(checking1);
         bank.addAccount(checking2);

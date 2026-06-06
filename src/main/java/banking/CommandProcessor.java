@@ -30,7 +30,7 @@ public class CommandProcessor {
 
             if (accountType.equals("cd")) {
                 double balance = Double.parseDouble(parsed[4]);
-                Account cd = new CD(id, apr, balance);
+                Account cd = new Cd(id, apr, balance);
                 bank.addAccount(cd);
             }
         }

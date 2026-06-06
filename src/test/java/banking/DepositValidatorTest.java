@@ -84,7 +84,7 @@ public class DepositValidatorTest {
 
     @Test
     public void deposit_into_cd() {
-        Account cd = new CD("10000000", 5.0, 1500);
+        Account cd = new Cd("10000000", 5.0, 1500);
         bank.addAccount(cd);
         boolean actual = commandValidator.validate("deposit 10000000 2500");
         assertFalse(actual);

@@ -18,7 +18,7 @@ public class WithdrawValidatorTest {
         bank = new Bank();
         checking = new Checking("12345678", 2.5);
         savings = new Savings("00000001", 5.0);
-        cd = new CD("10000001", 5.5, 1000);
+        cd = new Cd("10000001", 5.5, 1000);
         bank.addAccount(checking);
         bank.addAccount(savings);
         bank.addAccount(cd);

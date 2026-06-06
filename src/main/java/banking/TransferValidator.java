@@ -16,7 +16,7 @@ public class TransferValidator extends CommandValidator {
             return false;
         }
 
-        if (fromAccount instanceof CD) {
+        if (fromAccount instanceof Cd) {
             return false;
         }
 

@@ -1,8 +1,8 @@
 package banking;
 
-public class CD extends Account {
+public class Cd extends Account {
 
-    public CD(String id, double apr, double balance) {
+    public Cd(String id, double apr, double balance) {
         super(id, apr, balance);
     }
 
