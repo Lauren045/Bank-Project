@@ -23,7 +23,7 @@ public class CommandOutput {
         decimalFormat.setRoundingMode(RoundingMode.FLOOR);
 
         for (Account account : bank.getAccounts().values()) {
-            output.add(account.getClass().getName() + " " + account.getId() + " " + decimalFormat.format(account.getBalance()) + " " + decimalFormat.format(account.getApr()));
+            output.add(account.getClass().getSimpleName() + " " + account.getId() + " " + decimalFormat.format(account.getBalance()) + " " + decimalFormat.format(account.getApr()));
             output.addAll(account.getTransactionHistory());
         }
 
