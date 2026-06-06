@@ -10,13 +10,11 @@ public class DepositValidatorTest {
     Bank bank;
     Account checking;
     Account savings;
-    CommandOutput commandOutput;
     CommandValidator commandValidator;
 
     @BeforeEach
     public void setUp() {
         bank = new Bank();
-        commandOutput = new CommandOutput();
         checking = new Checking("12345678", 2.5);
         savings = new Savings("00000001", 5.0);
         bank.addAccount(checking);
@@ -86,7 +84,7 @@ public class DepositValidatorTest {
 
     @Test
     public void deposit_into_cd() {
-        Account cd = new CD("10000000", 5.0, 1500);
+        Account cd = new Cd("10000000", 5.0, 1500);
         bank.addAccount(cd);
         boolean actual = commandValidator.validate("deposit 10000000 2500");
         assertFalse(actual);

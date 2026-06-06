@@ -12,4 +12,13 @@ public class CheckingTest {
         double actual = checking.getBalance();
         assertEquals(0, actual);
     }
+
+    @Test
+    public void calculate_apr_for_checking() {
+        Account checking = new Checking("12345678", 3.0);
+        checking.deposit(500);
+        checking.calculateApr();
+        double actual = checking.getBalance();
+        assertEquals(501.25, actual);
+    }
 }
